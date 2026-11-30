@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbitay · Explore o universo</title>
+  <meta name="description" content="Sistema Solar em 3D com posições reais, a Estação Espacial Internacional ao vivo, a foto astronômica do dia da NASA, asteroides próximos e o tamanho das estrelas.">
+  <meta name="theme-color" content="#04050a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='10' fill='%23ffd28a'/><ellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='%238fd3ff' stroke-width='3' transform='rotate(-25 32 32)'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Orbitay, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9"/><ellipse cx="32" cy="32" rx="27" ry="9.5" transform="rotate(-25 32 32)"/></svg>
+      Orbitay
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sistema-solar">Sistema Solar</a>
+      <a href="#iss">ISS ao vivo</a>
+      <a href="#apod">Foto do dia</a>
+      <a href="#asteroides">Asteroides</a>
+      <a href="#estrelas">Estrelas</a>
+    </nav>
+    <span class="utc mono" id="utc" aria-hidden="true">--:--:-- UTC</span>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <canvas id="hero-sky" aria-hidden="true"></canvas>
+      <div class="hero-conteudo">
+        <p class="sobretitulo mono">Observatório pessoal · dados ao vivo</p>
+        <h1>O universo é grande demais<br><em>pra caber numa janela só.</em></h1>
+        <p class="lead">Navegue pelo Sistema Solar nas posições reais de hoje, acompanhe a Estação Espacial Internacional passando sobre a Terra agora e compare o tamanho de estrelas que fazem o Sol parecer um grão de areia.</p>
+        <div class="hero-acoes">
+          <a class="btn primario" href="#sistema-solar">Começar pelo Sistema Solar</a>
+          <a class="btn" href="#iss"><span class="ponto-vivo"></span>Ver a ISS agora</a>
+        </div>
+      </div>
+      <a class="rolar mono" href="#sistema-solar" aria-label="Rolar para baixo">role ↓</a>
+    </section>
+
+    <!-- ================= SISTEMA SOLAR ================= -->
+    <section id="sistema-solar" class="secao secao-cheia">
+      <header class="secao-cab revelar">
+        <p class="sobretitulo mono">01 · Sistema Solar</p>
+        <h2>Oito mundos, <em>uma estrela</em></h2>
+        <p>Os planetas estão onde realmente estão hoje, calculados a partir das órbitas publicadas pelo JPL/NASA. Arraste para girar, use a roda do mouse para aproximar e clique num planeta para explorar. Distâncias e tamanhos estão comprimidos para tudo caber na tela.</p>
+      </header>
+
+      <div class="palco">
+        <div class="cena" id="solar-scene"></div>
+        <div class="rotulos" id="solar-labels"></div>
+
+        <div class="controles-tempo vidro">
+          <span class="mono data-sim" id="sim-date">–</span>
+          <div class="grupo" role="group" aria-label="Velocidade do tempo">
+            <button data-speed="0" class="ativo" title="Pausado">❚❚</button>
+            <button data-speed="1" title="1 dia por segundo">1 dia/s</button>
+            <button data-speed="7" title="1 semana por segundo">1 sem/s</button>
+            <button data-speed="30" title="1 mês por segundo">1 mês/s</button>
+            <button data-speed="365" title="1 ano por segundo">1 ano/s</button>
+          </div>
+          <button id="sim-hoje">Hoje</button>
+          <button id="sim-visao">Visão geral</button>
+        </div>
+
+        <div class="chips">
+          <button class="planeta-chip" data-id="sol">Sol</button>
+          <button class="planeta-chip" data-id="mercurio">Mercúrio</button>
+          <button class="planeta-chip" data-id="venus">Vênus</button>
+          <button class="planeta-chip" data-id="terra">Terra</button>
+          <button class="planeta-chip" data-id="marte">Marte</button>
+          <button class="planeta-chip" data-id="jupiter">Júpiter</button>
+          <button class="planeta-chip" data-id="saturno">Saturno</button>
+          <button class="planeta-chip" data-id="urano">Urano</button>
+          <button class="planeta-chip" data-id="netuno">Netuno</button>
+        </div>
+
+        <aside class="painel-planeta vidro" id="planet-panel" aria-live="polite">
+          <button class="fechar" id="pp-fechar" aria-label="Fechar e voltar à visão geral">×</button>
+          <p class="sobretitulo mono" id="pp-tipo"></p>
+          <h3 id="pp-nome"></h3>
+          <p id="pp-desc"></p>
+          <dl class="dados" id="pp-dados"></dl>
+          <div class="curiosidade">
+            <span class="mono">você sabia?</span>
+            <p id="pp-curio"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= ISS ================= -->
+    <section id="iss" class="secao">
+      <header class="secao-cab revelar">
+        <p class="sobretitulo mono">02 · Estação Espacial Internacional</p>
+        <h2>Uma volta na Terra <em>a cada 92 minutos</em></h2>
+        <p>A posição é atualizada a cada 3 segundos. A linha amarela é o caminho que a ISS acabou de fazer e a tracejada azul, para onde ela vai. O lado escuro do globo é onde é noite agora.</p>
+      </header>
+
+      <div class="iss-grade">
+        <div class="palco palco-iss">
+          <div class="cena" id="iss-scene"></div>
+          <button class="btn-flutuante ativo" id="iss-follow">Seguindo a ISS</button>
+        </div>
+
+        <div class="iss-lado">
+          <div class="vidro cartao">
+            <div class="cartao-cab">
+              <span class="ponto-vivo"></span><span class="mono" id="iss-status">conectando…</span>
+            </div>
+            <p class="sobre-label mono">sobrevoando</p>
+            <p class="sobre" id="iss-sobre">–</p>
+            <dl class="dados dados-iss">
+              <div><dt>Latitude</dt><dd class="mono" id="iss-lat">–</dd></div>
+              <div><dt>Longitude</dt><dd class="mono" id="iss-lon">–</dd></div>
+              <div><dt>Altitude</dt><dd class="mono" id="iss-alt">–</dd></div>
+              <div><dt>Velocidade</dt><dd class="mono" id="iss-vel">–</dd></div>
+              <div class="largo"><dt>Iluminação</dt><dd id="iss-luz">–</dd></div>
+            </dl>
+          </div>
+
+          <div class="vidro cartao">
+            <p class="sobre-label mono">e você?</p>
+            <p class="sobre pequeno" id="iss-dist">Descubra a que distância ela está</p>
+            <p class="nota" id="iss-dist-sub">Sua localização fica só no seu navegador.</p>
+            <button class="btn" id="iss-locate">Usar minha localização</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tripulacao revelar">
+        <h3>No espaço agora: <span id="iss-crew-total">–</span> pessoas</h3>
+        <ul id="iss-crew" class="lista-astronautas"><li class="vazio">Carregando…</li></ul>
+      </div>
+    </section>
+
+    <!-- ================= APOD ================= -->
+    <section id="apod" class="secao">
+      <header class="secao-cab revelar">
+        <p class="sobretitulo mono">03 · Foto astronômica do dia</p>
+        <h2>Uma imagem do cosmos <em>todos os dias desde 1995</em></h2>
+        <p>Escolhida e comentada por astrônomos da NASA. Navegue por qualquer data ou peça uma aleatória.</p>
+      </header>
+      <div class="apod-grade revelar">
+        <figure class="apod-midia" id="apod-media"></figure>
+        <div class="apod-texto">
+          <div class="apod-controles">
+            <button class="btn icone" id="apod-prev" aria-label="Dia anterior">←</button>
+            <input type="date" id="apod-date" aria-label="Escolher data">
+            <button class="btn icone" id="apod-next" aria-label="Próximo dia">→</button>
+            <button class="btn" id="apod-random">Aleatória ✦</button>
+          </div>
+          <h3 id="apod-title"></h3>
+          <p class="mono nota" id="apod-credit"></p>
+          <p id="apod-text" class="apod-explicacao"></p>
+          <p class="nota">Texto original da NASA, em inglês.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ASTEROIDES ================= -->
+    <section id="asteroides" class="secao">
+      <header class="secao-cab revelar">
+        <p class="sobretitulo mono">04 · Asteroides próximos</p>
+        <h2>Quem passa perto da Terra <em>nos próximos 7 dias</em></h2>
+        <p>Dados do Near Earth Object Web Service, da NASA. "Potencialmente perigoso" é uma classificação técnica, ligada a tamanho e órbita: nenhum destes vai colidir.</p>
+      </header>
+      <div class="numeros revelar">
+        <div><span class="num" id="neo-total">–</span><span class="mono">asteroides</span></div>
+        <div><span class="num" id="neo-perigo">–</span><span class="mono">classificados como perigosos</span></div>
+        <div><span class="num" id="neo-maior">–</span><span class="mono">o maior da semana</span></div>
+        <div><span class="num pequeno" id="neo-perto">–</span><span class="mono">o mais próximo</span></div>
+      </div>
+      <figure class="neo-grafico vidro revelar">
+        <svg id="neo-chart" role="img" aria-label="Distância dos asteroides até a Terra, em escala logarítmica"></svg>
+        <figcaption class="nota">Escala logarítmica em distâncias lunares (1 LD = 384.400 km). Passe o mouse sobre um ponto para ver o nome.</figcaption>
+      </figure>
+      <ul class="lista-neo" id="neo-list"><li class="vazio">Carregando…</li></ul>
+    </section>
+
+    <!-- ================= ESTRELAS ================= -->
+    <section id="estrelas" class="secao">
+      <header class="secao-cab revelar">
+        <p class="sobretitulo mono">05 · Estrelas</p>
+        <h2>O Sol é <em>só uma estrela média</em></h2>
+        <p>Escolha uma estrela e veja o tamanho dela ao lado do Sol, na mesma escala.</p>
+      </header>
+      <div class="estrelas-picker" id="stars-picker"></div>
+      <div class="estrelas-grade">
+        <canvas id="stars-canvas" aria-label="Comparação de tamanho entre o Sol e a estrela escolhida"></canvas>
+        <div class="vidro cartao estrela-info">
+          <p class="sobretitulo mono" id="star-tipo"></p>
+          <h3 id="star-nome"></h3>
+          <p id="star-texto"></p>
+          <dl class="dados">
+            <div><dt>Raio</dt><dd class="mono" id="star-raio"></dd></div>
+            <div><dt>Temperatura</dt><dd class="mono" id="star-temp"></dd></div>
+            <div><dt>Distância</dt><dd class="mono" id="star-dist"></dd></div>
+            <div><dt>Volume</dt><dd class="mono" id="star-cabe"></dd></div>
+          </dl>
+          <p class="nota">Valores aproximados: o tamanho das supergigantes é difícil de medir e muda conforme novos estudos.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="marca-rodape">Orbitay</p>
+    <p>Dados: <a href="https://api.nasa.gov" target="_blank" rel="noopener">NASA Open APIs</a> (APOD, NeoWs) ·
+      <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener">JPL, posições aproximadas dos planetas</a> ·
+      <a href="https://wheretheiss.at" target="_blank" rel="noopener">Where the ISS at?</a> ·
+      <a href="https://github.com/corquaid/international-space-station-APIs" target="_blank" rel="noopener">tripulação por corquaid</a> ·
+      textura da Terra via <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></p>
+    <p class="nota">Feito por Victoria Lua.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
