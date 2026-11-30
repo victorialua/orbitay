@@ -1,6 +1,8 @@
 import { initStarfield } from './starfield.js';
 import { initStars } from './stars.js';
-import { initAPOD, initNEO } from './nasa.js';
+import { initNEO } from './nasa.js';
+import { initGallery } from './gallery.js';
+import { initLaunches } from './launches.js';
 import { initISSData } from './iss-data.js';
 
 const $ = (id) => document.getElementById(id);
@@ -8,7 +10,8 @@ const $ = (id) => document.getElementById(id);
 // Partes sem 3D carregam primeiro: funcionam mesmo se o Three.js falhar.
 initStarfield($('hero-sky'));
 initStars();
-initAPOD();
+initLaunches();
+initGallery();
 initNEO();
 const issData = initISSData();
 

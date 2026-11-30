@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orbitay · Explore o universo</title>
-  <meta name="description" content="Sistema Solar em 3D com posições reais, a Estação Espacial Internacional ao vivo, a foto astronômica do dia da NASA, asteroides próximos e o tamanho das estrelas.">
+  <meta name="description" content="Sistema Solar em 3D com posições reais, a Estação Espacial Internacional ao vivo, os próximos lançamentos da SpaceX, a galeria de imagens da NASA, asteroides próximos e o tamanho das estrelas.">
   <meta name="theme-color" content="#04050a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='10' fill='%23ffd28a'/><ellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='%238fd3ff' stroke-width='3' transform='rotate(-25 32 32)'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,8 @@
     <nav class="nav" aria-label="Seções">
       <a href="#sistema-solar">Sistema Solar</a>
       <a href="#iss">ISS ao vivo</a>
-      <a href="#apod">Foto do dia</a>
+      <a href="#lancamentos">Lançamentos</a>
+      <a href="#galeria">Galeria NASA</a>
       <a href="#asteroides">Asteroides</a>
       <a href="#estrelas">Estrelas</a>
     </nav>
@@ -148,34 +149,90 @@
       </div>
     </section>
 
-    <!-- ================= APOD ================= -->
-    <section id="apod" class="secao">
+    <!-- ================= LANÇAMENTOS ================= -->
+    <section id="lancamentos" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">03 · Foto astronômica do dia</p>
-        <h2>Uma imagem do cosmos <em>todos os dias desde 1995</em></h2>
-        <p>Escolhida e comentada por astrônomos da NASA. Navegue por qualquer data ou peça uma aleatória.</p>
+        <p class="sobretitulo mono">03 · Lançamentos</p>
+        <h2>Próxima parada: <em>órbita</em></h2>
+        <p>Os próximos lançamentos de foguetes, com contagem regressiva e link pra transmissão ao vivo quando houver. Dados da Launch Library 2, atualizada pela comunidade The Space Devs.</p>
       </header>
-      <div class="apod-grade revelar">
-        <figure class="apod-midia" id="apod-media"></figure>
-        <div class="apod-texto">
-          <div class="apod-controles">
-            <button class="btn icone" id="apod-prev" aria-label="Dia anterior">←</button>
-            <input type="date" id="apod-date" aria-label="Escolher data">
-            <button class="btn icone" id="apod-next" aria-label="Próximo dia">→</button>
-            <button class="btn" id="apod-random">Aleatória ✦</button>
-          </div>
-          <h3 id="apod-title"></h3>
-          <p class="mono nota" id="apod-credit"></p>
-          <p id="apod-text" class="apod-explicacao"></p>
-          <p class="nota">Texto original da NASA, em inglês.</p>
+      <div class="abas" role="tablist">
+        <button class="aba ativo" data-lanc="spacex" role="tab">SpaceX</button>
+        <button class="aba" data-lanc="todos" role="tab">Todas as agências</button>
+      </div>
+      <article class="lanc-destaque vidro" id="lanc-destaque"></article>
+      <ul class="lista-lanc" id="lanc-lista"><li class="vazio">Carregando…</li></ul>
+
+      <div class="spacex-frota revelar">
+        <h3>A frota da SpaceX</h3>
+        <p class="nota" id="spacex-ano"></p>
+        <div class="frota">
+          <article class="nave">
+            <p class="mono sobretitulo">Foguete</p>
+            <h4>Falcon 9</h4>
+            <p>O cavalo de batalha da SpaceX. O primeiro estágio pousa de volta na Terra e é reutilizado. Alguns já voaram mais de 25 vezes.</p>
+            <dl class="dados"><div><dt>Altura</dt><dd>70 m</dd></div><div><dt>Motores</dt><dd>9 Merlin</dd></div></dl>
+          </article>
+          <article class="nave">
+            <p class="mono sobretitulo">Foguete</p>
+            <h4>Falcon Heavy</h4>
+            <p>Três núcleos de Falcon 9 juntos. Os dois laterais costumam pousar lado a lado, ao mesmo tempo.</p>
+            <dl class="dados"><div><dt>Altura</dt><dd>70 m</dd></div><div><dt>Motores</dt><dd>27 Merlin</dd></div></dl>
+          </article>
+          <article class="nave">
+            <p class="mono sobretitulo">Foguete + nave</p>
+            <h4>Starship</h4>
+            <p>O maior e mais potente foguete já construído, pensado para ser totalmente reutilizável e levar pessoas à Lua e a Marte.</p>
+            <dl class="dados"><div><dt>Altura</dt><dd>mais de 120 m</dd></div><div><dt>Motores</dt><dd>Raptor (33 no 1º estágio)</dd></div></dl>
+          </article>
+          <article class="nave">
+            <p class="mono sobretitulo">Cápsula</p>
+            <h4>Dragon</h4>
+            <p>Leva astronautas e carga até a Estação Espacial Internacional e volta caindo no mar, de paraquedas.</p>
+            <dl class="dados"><div><dt>Tripulação</dt><dd>até 4 (operacional)</dd></div><div><dt>Destino</dt><dd>ISS e órbita</dd></div></dl>
+          </article>
         </div>
+        <h3 class="recentes-titulo">Lançamentos recentes da SpaceX</h3>
+        <ul class="lista-lanc" id="lanc-recentes"><li class="vazio">Carregando…</li></ul>
       </div>
     </section>
+
+    <!-- ================= GALERIA NASA ================= -->
+    <section id="galeria" class="secao">
+      <header class="secao-cab revelar">
+        <p class="sobretitulo mono">04 · Galeria da NASA</p>
+        <h2>Mais de 140 mil imagens <em>do acervo da NASA</em></h2>
+        <p>Escolha um tema ou busque o que quiser (a busca funciona melhor em inglês). Clique numa imagem pra ver em tamanho grande, com a descrição original.</p>
+      </header>
+      <form class="gal-busca" id="gal-form" role="search">
+        <input id="gal-q" type="search" placeholder="Buscar: moon, comet, black hole, Apollo 11…" aria-label="Buscar imagens da NASA">
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+      <div class="chips-linha" id="gal-topics"></div>
+      <p class="nota" id="gal-info"></p>
+      <div class="galeria" id="gal-grid"></div>
+      <div class="centro"><button class="btn" id="gal-more" hidden>Carregar mais</button></div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lb-titulo">
+      <button class="fechar" id="lb-fechar" aria-label="Fechar">×</button>
+      <button class="lb-nav lb-prev" id="lb-prev" aria-label="Imagem anterior">←</button>
+      <button class="lb-nav lb-next" id="lb-next" aria-label="Próxima imagem">→</button>
+      <div class="lb-corpo">
+        <figure class="lb-figura"><img id="lb-img" alt=""></figure>
+        <div class="lb-texto">
+          <h3 id="lb-titulo"></h3>
+          <p class="mono nota" id="lb-meta"></p>
+          <p id="lb-desc"></p>
+          <a class="btn" id="lb-link" target="_blank" rel="noopener">Ver no site da NASA ↗</a>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ================= ASTEROIDES ================= -->
     <section id="asteroides" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">04 · Asteroides próximos</p>
+        <p class="sobretitulo mono">05 · Asteroides próximos</p>
         <h2>Quem passa perto da Terra <em>nos próximos 7 dias</em></h2>
         <p>Dados do Near Earth Object Web Service, da NASA. "Potencialmente perigoso" é uma classificação técnica, ligada a tamanho e órbita: nenhum destes vai colidir.</p>
       </header>
@@ -195,7 +252,7 @@
     <!-- ================= ESTRELAS ================= -->
     <section id="estrelas" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">05 · Estrelas</p>
+        <p class="sobretitulo mono">06 · Estrelas</p>
         <h2>O Sol é <em>só uma estrela média</em></h2>
         <p>Escolha uma estrela e veja o tamanho dela ao lado do Sol, na mesma escala.</p>
       </header>
@@ -220,7 +277,9 @@
 
   <footer class="rodape">
     <p class="marca-rodape">Orbitay</p>
-    <p>Dados: <a href="https://api.nasa.gov" target="_blank" rel="noopener">NASA Open APIs</a> (APOD, NeoWs) ·
+    <p>Dados: <a href="https://api.nasa.gov" target="_blank" rel="noopener">NASA Open APIs</a> (NeoWs) ·
+      <a href="https://images.nasa.gov" target="_blank" rel="noopener">NASA Image and Video Library</a> ·
+      <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2 (The Space Devs)</a> ·
       <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener">JPL, posições aproximadas dos planetas</a> ·
       <a href="https://wheretheiss.at" target="_blank" rel="noopener">Where the ISS at?</a> ·
       <a href="https://github.com/corquaid/international-space-station-APIs" target="_blank" rel="noopener">tripulação por corquaid</a> ·

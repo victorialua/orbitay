@@ -4,7 +4,8 @@ Site interativo sobre o universo, com dados ao vivo.
 
 - **Sistema Solar 3D**: planetas nas posições reais do dia (elementos orbitais do JPL/NASA), controle de tempo e painel com informações de cada planeta.
 - **ISS ao vivo**: globo 3D com a posição da Estação Espacial Internacional atualizada a cada 3 s, trajetória, dia/noite real, país sobrevoado, tripulação e distância até você.
-- **Foto astronômica do dia** (NASA APOD), com navegação por data.
+- **Lançamentos**: próximos lançamentos da SpaceX e de todas as agências (Launch Library 2), com contagem regressiva, link da transmissão, frota da SpaceX e lançamentos recentes.
+- **Galeria da NASA**: acervo da NASA Image and Video Library com temas, busca e visualização em tela cheia.
 - **Asteroides próximos** da semana (NASA NeoWs), com gráfico de distância.
 - **Estrelas**: comparação de tamanho com o Sol, de Proxima Centauri a UY Scuti.
 
@@ -21,7 +22,7 @@ python3 -m http.server 8000
 
 ## Chave da NASA
 
-Em `js/config.js`. A `DEMO_KEY` funciona, mas tem limite baixo e é compartilhada.
+Usada só pelos asteroides, em `js/config.js`. A `DEMO_KEY` funciona, mas tem limite baixo e é compartilhada.
 Gere uma chave grátis em https://api.nasa.gov e troque lá.
 
 ## Estrutura
@@ -35,7 +36,10 @@ js/
   solar-system.js   cena 3D do Sistema Solar
   iss-data.js       dados ao vivo da ISS (sem 3D)
   iss-globe.js      globo 3D da ISS
-  nasa.js           APOD e asteroides
+  launches.js       lançamentos (SpaceX e outras agências)
+  gallery.js        galeria da NASA
+  nasa.js           asteroides
+  util.js           funções compartilhadas (cache, escape de HTML)
   stars.js          comparação de estrelas
   starfield.js      céu animado do topo
   textures.js       texturas procedurais dos planetas
@@ -45,7 +49,9 @@ js/
 
 ## Fontes de dados
 
-- [NASA Open APIs](https://api.nasa.gov): APOD e NeoWs
+- [NASA Open APIs](https://api.nasa.gov): NeoWs (asteroides)
+- [NASA Image and Video Library](https://images.nasa.gov): galeria
+- [Launch Library 2](https://thespacedevs.com/llapi): lançamentos (15 consultas/hora sem chave; o site guarda cache de 30 min)
 - [JPL: posições aproximadas dos planetas](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
 - [Where the ISS at?](https://wheretheiss.at/w/developer): posição da ISS
 - [corquaid/international-space-station-APIs](https://github.com/corquaid/international-space-station-APIs): tripulação
