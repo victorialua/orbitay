@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbitay · Universo e galáxias</title>
+  <meta name="i18n-title" content="uni.meta_title">
+  <meta name="description" data-i18n="uni.meta_desc" content="Uma viagem em zoom da Terra até a borda do universo observável, e um catálogo de galáxias com fotos reais da NASA.">
+  <meta name="theme-color" content="#04050a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='10' fill='%23ffd28a'/><ellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='%238fd3ff' stroke-width='3' transform='rotate(-25 32 32)'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-universo">
+  <header class="topo">
+    <a class="marca" href="index.html" aria-label="Orbitay, início" data-i18n-attr="aria-label:nav.home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9"/><ellipse cx="32" cy="32" rx="27" ry="9.5" transform="rotate(-25 32 32)"/></svg>
+      Orbitay
+    </a>
+    <nav class="nav" aria-label="Seções" data-i18n-attr="aria-label:nav.aria">
+      <a href="index.html#sistema-solar" data-i18n="nav.solar">Sistema Solar</a>
+      <a href="index.html#iss" data-i18n="nav.iss">ISS ao vivo</a>
+      <a href="index.html#lancamentos" data-i18n="nav.launches">Lançamentos</a>
+      <a href="index.html#galeria" data-i18n="nav.gallery">Galeria NASA</a>
+      <a href="index.html#estrelas" data-i18n="nav.stars">Estrelas</a>
+      <a href="universo.html" class="nav-destaque ativo" data-i18n="nav.universe">Universo</a>
+    </nav>
+    <div class="idiomas" id="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria"></div>
+    <span class="utc mono" id="utc" aria-hidden="true">--:--:-- UTC</span>
+  </header>
+
+  <main>
+    <!-- ================= NÚMEROS ================= -->
+    <section class="hero hero-curto" id="inicio">
+      <canvas id="hero-sky" aria-hidden="true"></canvas>
+      <div class="hero-conteudo">
+        <p class="sobretitulo mono" data-i18n="uni.kicker">Universo</p>
+        <h1 data-i18n="uni.title">Bilhões de galáxias,<br><em>cada uma com bilhões de sóis.</em></h1>
+        <p class="lead" data-i18n="uni.lead">Ninguém consegue imaginar esses números de verdade. Mas dá pra chegar perto: role a página e viaje da Terra até a borda do universo observável, sem cortes.</p>
+      </div>
+      <div class="cosmo-numeros">
+        <div><span class="num" data-i18n="uni.n1">100–400 bi</span><span class="mono" data-i18n="uni.n1l">estrelas só na Via Láctea</span></div>
+        <div><span class="num" data-i18n="uni.n2">centenas de bilhões</span><span class="mono" data-i18n="uni.n2l">de galáxias no universo observável</span></div>
+        <div><span class="num">10<sup>22</sup>–10<sup>24</sup></span><span class="mono" data-i18n="uni.n3l">estrelas no total: mais que grãos de areia em todas as praias da Terra</span></div>
+        <div><span class="num" id="num-exo">6.000+</span><span class="mono" data-i18n="uni.n4l">exoplanetas já confirmados (e provavelmente mais planetas que estrelas na galáxia)</span></div>
+      </div>
+      <a class="rolar mono" href="#viagem" data-i18n="uni.start">começar a viagem ↓</a>
+    </section>
+
+    <!-- ================= VIAGEM ================= -->
+    <section id="viagem" class="viagem">
+      <div class="viagem-palco">
+        <canvas id="viagem-canvas" aria-hidden="true"></canvas>
+        <div class="viagem-hud mono" id="viagem-hud">
+          <div><span data-i18n="uni.hud_width">largura da tela</span><strong data-hud="largura">–</strong></div>
+          <div><span data-i18n="uni.hud_light">a luz leva</span><strong data-hud="luz">–</strong></div>
+        </div>
+        <nav class="viagem-regua" id="viagem-regua" aria-label="Paradas" data-i18n-attr="aria-label:uni.stops"></nav>
+      </div>
+      <div class="viagem-paradas" id="viagem-paradas"></div>
+    </section>
+
+    <!-- ================= GALÁXIAS ================= -->
+    <section id="galaxias" class="secao">
+      <header class="secao-cab revelar">
+        <p class="sobretitulo mono" data-i18n="uni.gx_kicker">Galáxias</p>
+        <h2 data-i18n="uni.gx_title">Ilhas de estrelas <em>no escuro</em></h2>
+        <p data-i18n="uni.gx_lead">Algumas das galáxias mais bonitas e importantes já fotografadas. As imagens vêm do acervo da NASA (Hubble, James Webb e outros). Clique numa galáxia pra saber mais.</p>
+      </header>
+      <div class="chips-linha" id="gx-filtros"></div>
+      <div class="gx-grade" id="gx-grid"></div>
+
+      <div class="tipos-galaxia revelar">
+        <h3 data-i18n="uni.types_title">Os tipos de galáxia</h3>
+        <div class="tipos">
+          <article><div class="tipo-desenho espiral" aria-hidden="true"></div><h4 data-i18n="uni.t_spiral">Espirais</h4><p data-i18n="uni.t_spiral_d">Disco achatado com braços onde nascem estrelas novas e azuladas. A Via Láctea e Andrômeda são assim.</p></article>
+          <article><div class="tipo-desenho eliptica" aria-hidden="true"></div><h4 data-i18n="uni.t_ell">Elípticas</h4><p data-i18n="uni.t_ell_d">Bolas de estrelas velhas e avermelhadas, quase sem gás pra formar estrelas novas. As maiores do universo são elípticas.</p></article>
+          <article><div class="tipo-desenho irregular" aria-hidden="true"></div><h4 data-i18n="uni.t_irr">Irregulares</h4><p data-i18n="uni.t_irr_d">Sem forma definida, muitas vezes bagunçadas pela gravidade de vizinhas maiores. As Nuvens de Magalhães são irregulares.</p></article>
+          <article><div class="tipo-desenho colisao" aria-hidden="true"></div><h4 data-i18n="uni.t_int">Em colisão</h4><p data-i18n="uni.t_int_d">Quando galáxias se encontram, as estrelas quase nunca batem (há muito espaço entre elas), mas o gás se comprime e acende milhares de estrelas novas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="gx-dialog" aria-labelledby="gxd-nome">
+      <button class="fechar" id="gxd-fechar" aria-label="Fechar" data-i18n-attr="aria-label:common.close">×</button>
+      <div class="lb-corpo">
+        <figure class="lb-figura"><img id="gxd-img" alt=""></figure>
+        <div class="lb-texto">
+          <p class="sobretitulo mono" id="gxd-tipo"></p>
+          <h3 id="gxd-nome"></h3>
+          <p id="gxd-texto"></p>
+          <dl class="dados" id="gxd-dados"></dl>
+          <p class="nota" id="gxd-credito"></p>
+          <a class="btn" id="gxd-link" target="_blank" rel="noopener" data-i18n="uni.gx_more">Mais fotos no site da NASA ↗</a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="rodape">
+    <p class="marca-rodape">Orbitay</p>
+    <p><span data-i18n="foot.data">Dados:</span> <a href="https://images.nasa.gov" target="_blank" rel="noopener">NASA Image and Video Library</a> ·
+      <a href="https://exoplanetarchive.ipac.caltech.edu" target="_blank" rel="noopener">NASA Exoplanet Archive</a> ·
+      <span data-i18n="uni.foot_note">distâncias e números aproximados, de NASA e ESA</span></p>
+    <p class="nota" data-i18n="foot.made">Feito por Victoria Lua.</p>
+  </footer>
+
+  <script type="module" src="js/universe-main.js"></script>
+</body>
+</html>

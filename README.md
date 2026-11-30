@@ -8,6 +8,8 @@ Site interativo sobre o universo, com dados ao vivo.
 - **Galeria da NASA**: acervo da NASA Image and Video Library com temas, busca e visualização em tela cheia.
 - **Asteroides próximos** da semana (NASA NeoWs), com gráfico de distância.
 - **Estrelas**: comparação de tamanho com o Sol, de Proxima Centauri a UY Scuti.
+- **Universo** (`universo.html`): viagem em zoom contínuo da Terra até a borda do universo observável (17 paradas) e catálogo de galáxias com fotos da NASA.
+- **Três idiomas**: português, inglês e espanhol (`js/i18n.js` e `js/i18n-strings.js`).
 
 ## Rodar localmente
 
@@ -40,6 +42,12 @@ js/
   gallery.js        galeria da NASA
   nasa.js           asteroides
   util.js           funções compartilhadas (cache, escape de HTML)
+  i18n.js           tradução (idioma atual, t(), L())
+  i18n-strings.js   todos os textos da interface em PT/EN/ES
+  journey.js        viagem de escala (página Universo)
+  galaxies.js       catálogo de galáxias
+  universe-main.js  ponto de entrada da página Universo
+  data/universe.js  paradas da viagem e dados das galáxias
   stars.js          comparação de estrelas
   starfield.js      céu animado do topo
   textures.js       texturas procedurais dos planetas
@@ -54,4 +62,5 @@ js/
 - [Launch Library 2](https://thespacedevs.com/llapi): lançamentos (15 consultas/hora sem chave; o site guarda cache de 30 min)
 - [JPL: posições aproximadas dos planetas](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
 - [Where the ISS at?](https://wheretheiss.at/w/developer): posição da ISS
+- [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): contagem de exoplanetas
 - [corquaid/international-space-station-APIs](https://github.com/corquaid/international-space-station-APIs): tripulação
