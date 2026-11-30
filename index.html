@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orbitay · Explore o universo</title>
-  <meta name="description" content="Sistema Solar em 3D com posições reais, a Estação Espacial Internacional ao vivo, os próximos lançamentos da SpaceX, a galeria de imagens da NASA, asteroides próximos e o tamanho das estrelas.">
+  <meta name="i18n-title" content="meta.title">
+  <meta name="description" data-i18n="meta.desc" content="Sistema Solar em 3D com posições reais, a Estação Espacial Internacional ao vivo, os próximos lançamentos da SpaceX, a galeria de imagens da NASA, asteroides próximos e o tamanho das estrelas.">
   <meta name="theme-color" content="#04050a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='10' fill='%23ffd28a'/><ellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='%238fd3ff' stroke-width='3' transform='rotate(-25 32 32)'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,18 +23,20 @@
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="#inicio" aria-label="Orbitay, início">
+    <a class="marca" href="#inicio" aria-label="Orbitay, início" data-i18n-attr="aria-label:nav.home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9"/><ellipse cx="32" cy="32" rx="27" ry="9.5" transform="rotate(-25 32 32)"/></svg>
       Orbitay
     </a>
-    <nav class="nav" aria-label="Seções">
-      <a href="#sistema-solar">Sistema Solar</a>
-      <a href="#iss">ISS ao vivo</a>
-      <a href="#lancamentos">Lançamentos</a>
-      <a href="#galeria">Galeria NASA</a>
-      <a href="#asteroides">Asteroides</a>
-      <a href="#estrelas">Estrelas</a>
+    <nav class="nav" aria-label="Seções" data-i18n-attr="aria-label:nav.aria">
+      <a href="#sistema-solar" data-i18n="nav.solar">Sistema Solar</a>
+      <a href="#iss" data-i18n="nav.iss">ISS ao vivo</a>
+      <a href="#lancamentos" data-i18n="nav.launches">Lançamentos</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galeria NASA</a>
+      <a href="#asteroides" data-i18n="nav.asteroids">Asteroides</a>
+      <a href="#estrelas" data-i18n="nav.stars">Estrelas</a>
+      <a href="universo.html" class="nav-destaque" data-i18n="nav.universe">Universo</a>
     </nav>
+    <div class="idiomas" id="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria"></div>
     <span class="utc mono" id="utc" aria-hidden="true">--:--:-- UTC</span>
   </header>
 
@@ -42,23 +45,24 @@
     <section class="hero" id="inicio">
       <canvas id="hero-sky" aria-hidden="true"></canvas>
       <div class="hero-conteudo">
-        <p class="sobretitulo mono">Observatório pessoal · dados ao vivo</p>
-        <h1>O universo é grande demais<br><em>pra caber numa janela só.</em></h1>
-        <p class="lead">Navegue pelo Sistema Solar nas posições reais de hoje, acompanhe a Estação Espacial Internacional passando sobre a Terra agora e compare o tamanho de estrelas que fazem o Sol parecer um grão de areia.</p>
+        <p class="sobretitulo mono" data-i18n="hero.kicker">Observatório pessoal · dados ao vivo</p>
+        <h1 data-i18n="hero.title">O universo é grande demais<br><em>pra caber numa janela só.</em></h1>
+        <p class="lead" data-i18n="hero.lead">Navegue pelo Sistema Solar nas posições reais de hoje, acompanhe a Estação Espacial Internacional passando sobre a Terra agora e compare o tamanho de estrelas que fazem o Sol parecer um grão de areia.</p>
         <div class="hero-acoes">
-          <a class="btn primario" href="#sistema-solar">Começar pelo Sistema Solar</a>
-          <a class="btn" href="#iss"><span class="ponto-vivo"></span>Ver a ISS agora</a>
+          <a class="btn primario" href="#sistema-solar" data-i18n="hero.cta1">Começar pelo Sistema Solar</a>
+          <a class="btn" href="#iss"><span class="ponto-vivo"></span><span data-i18n="hero.cta2">Ver a ISS agora</span></a>
+          <a class="btn" href="universo.html" data-i18n="hero.cta3">Viajar pelo universo</a>
         </div>
       </div>
-      <a class="rolar mono" href="#sistema-solar" aria-label="Rolar para baixo">role ↓</a>
+      <a class="rolar mono" href="#sistema-solar" aria-label="Rolar para baixo" data-i18n-attr="aria-label:common.scroll_aria" data-i18n="common.scroll">role ↓</a>
     </section>
 
     <!-- ================= SISTEMA SOLAR ================= -->
     <section id="sistema-solar" class="secao secao-cheia">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">01 · Sistema Solar</p>
-        <h2>Oito mundos, <em>uma estrela</em></h2>
-        <p>Os planetas estão onde realmente estão hoje, calculados a partir das órbitas publicadas pelo JPL/NASA. Arraste para girar, use a roda do mouse para aproximar e clique num planeta para explorar. Distâncias e tamanhos estão comprimidos para tudo caber na tela.</p>
+        <p class="sobretitulo mono" data-i18n="solar.kicker">01 · Sistema Solar</p>
+        <h2 data-i18n="solar.title">Oito mundos, <em>uma estrela</em></h2>
+        <p data-i18n="solar.lead">Os planetas estão onde realmente estão hoje, calculados a partir das órbitas publicadas pelo JPL/NASA. Arraste para girar, use a roda do mouse para aproximar e clique num planeta para explorar. Distâncias e tamanhos estão comprimidos para tudo caber na tela.</p>
       </header>
 
       <div class="palco">
@@ -67,15 +71,15 @@
 
         <div class="controles-tempo vidro">
           <span class="mono data-sim" id="sim-date">–</span>
-          <div class="grupo" role="group" aria-label="Velocidade do tempo">
-            <button data-speed="0" class="ativo" title="Pausado">❚❚</button>
-            <button data-speed="1" title="1 dia por segundo">1 dia/s</button>
-            <button data-speed="7" title="1 semana por segundo">1 sem/s</button>
-            <button data-speed="30" title="1 mês por segundo">1 mês/s</button>
-            <button data-speed="365" title="1 ano por segundo">1 ano/s</button>
+          <div class="grupo" role="group" aria-label="Velocidade do tempo" data-i18n-attr="aria-label:solar.speed_aria">
+            <button data-speed="0" class="ativo" title="Pausado" data-i18n-attr="title:solar.paused">❚❚</button>
+            <button data-speed="1" data-i18n="solar.s1">1 dia/s</button>
+            <button data-speed="7" data-i18n="solar.s7">1 sem/s</button>
+            <button data-speed="30" data-i18n="solar.s30">1 mês/s</button>
+            <button data-speed="365" data-i18n="solar.s365">1 ano/s</button>
           </div>
-          <button id="sim-hoje">Hoje</button>
-          <button id="sim-visao">Visão geral</button>
+          <button id="sim-hoje" data-i18n="solar.today">Hoje</button>
+          <button id="sim-visao" data-i18n="solar.overview">Visão geral</button>
         </div>
 
         <div class="chips">
@@ -91,13 +95,13 @@
         </div>
 
         <aside class="painel-planeta vidro" id="planet-panel" aria-live="polite">
-          <button class="fechar" id="pp-fechar" aria-label="Fechar e voltar à visão geral">×</button>
+          <button class="fechar" id="pp-fechar" aria-label="Fechar e voltar à visão geral" data-i18n-attr="aria-label:solar.close_aria">×</button>
           <p class="sobretitulo mono" id="pp-tipo"></p>
           <h3 id="pp-nome"></h3>
           <p id="pp-desc"></p>
           <dl class="dados" id="pp-dados"></dl>
           <div class="curiosidade">
-            <span class="mono">você sabia?</span>
+            <span class="mono" data-i18n="common.didyouknow">você sabia?</span>
             <p id="pp-curio"></p>
           </div>
         </aside>
@@ -107,124 +111,124 @@
     <!-- ================= ISS ================= -->
     <section id="iss" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">02 · Estação Espacial Internacional</p>
-        <h2>Uma volta na Terra <em>a cada 92 minutos</em></h2>
-        <p>A posição é atualizada a cada 3 segundos. A linha amarela é o caminho que a ISS acabou de fazer e a tracejada azul, para onde ela vai. O lado escuro do globo é onde é noite agora.</p>
+        <p class="sobretitulo mono" data-i18n="iss.kicker">02 · Estação Espacial Internacional</p>
+        <h2 data-i18n="iss.title">Uma volta na Terra <em>a cada 92 minutos</em></h2>
+        <p data-i18n="iss.lead">A posição é atualizada a cada 3 segundos. A linha amarela é o caminho que a ISS acabou de fazer e a tracejada azul, para onde ela vai. O lado escuro do globo é onde é noite agora.</p>
       </header>
 
       <div class="iss-grade">
         <div class="palco palco-iss">
           <div class="cena" id="iss-scene"></div>
-          <button class="btn-flutuante ativo" id="iss-follow">Seguindo a ISS</button>
+          <button class="btn-flutuante ativo" id="iss-follow" data-i18n="iss.following">Seguindo a ISS</button>
         </div>
 
         <div class="iss-lado">
           <div class="vidro cartao">
             <div class="cartao-cab">
-              <span class="ponto-vivo"></span><span class="mono" id="iss-status">conectando…</span>
+              <span class="ponto-vivo"></span><span class="mono" id="iss-status" data-i18n="iss.connecting">conectando…</span>
             </div>
-            <p class="sobre-label mono">sobrevoando</p>
+            <p class="sobre-label mono" data-i18n="iss.over">sobrevoando</p>
             <p class="sobre" id="iss-sobre">–</p>
             <dl class="dados dados-iss">
-              <div><dt>Latitude</dt><dd class="mono" id="iss-lat">–</dd></div>
-              <div><dt>Longitude</dt><dd class="mono" id="iss-lon">–</dd></div>
-              <div><dt>Altitude</dt><dd class="mono" id="iss-alt">–</dd></div>
-              <div><dt>Velocidade</dt><dd class="mono" id="iss-vel">–</dd></div>
-              <div class="largo"><dt>Iluminação</dt><dd id="iss-luz">–</dd></div>
+              <div><dt data-i18n="iss.lat">Latitude</dt><dd class="mono" id="iss-lat">–</dd></div>
+              <div><dt data-i18n="iss.lon">Longitude</dt><dd class="mono" id="iss-lon">–</dd></div>
+              <div><dt data-i18n="iss.alt">Altitude</dt><dd class="mono" id="iss-alt">–</dd></div>
+              <div><dt data-i18n="iss.vel">Velocidade</dt><dd class="mono" id="iss-vel">–</dd></div>
+              <div class="largo"><dt data-i18n="iss.light">Iluminação</dt><dd id="iss-luz">–</dd></div>
             </dl>
           </div>
 
           <div class="vidro cartao">
-            <p class="sobre-label mono">e você?</p>
-            <p class="sobre pequeno" id="iss-dist">Descubra a que distância ela está</p>
-            <p class="nota" id="iss-dist-sub">Sua localização fica só no seu navegador.</p>
-            <button class="btn" id="iss-locate">Usar minha localização</button>
+            <p class="sobre-label mono" data-i18n="iss.you">e você?</p>
+            <p class="sobre pequeno" id="iss-dist" data-i18n="iss.dist_prompt">Descubra a que distância ela está</p>
+            <p class="nota" id="iss-dist-sub" data-i18n="iss.dist_note">Sua localização fica só no seu navegador.</p>
+            <button class="btn" id="iss-locate" data-i18n="iss.locate">Usar minha localização</button>
           </div>
         </div>
       </div>
 
       <div class="tripulacao revelar">
-        <h3>No espaço agora: <span id="iss-crew-total">–</span> pessoas</h3>
-        <ul id="iss-crew" class="lista-astronautas"><li class="vazio">Carregando…</li></ul>
+        <h3 data-i18n="iss.crew_title">No espaço agora: <span id="iss-crew-total">–</span> pessoas</h3>
+        <ul id="iss-crew" class="lista-astronautas"><li class="vazio" data-i18n="common.loading">Carregando…</li></ul>
       </div>
     </section>
 
     <!-- ================= LANÇAMENTOS ================= -->
     <section id="lancamentos" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">03 · Lançamentos</p>
-        <h2>Próxima parada: <em>órbita</em></h2>
-        <p>Os próximos lançamentos de foguetes, com contagem regressiva e link pra transmissão ao vivo quando houver. Dados da Launch Library 2, atualizada pela comunidade The Space Devs.</p>
+        <p class="sobretitulo mono" data-i18n="lanc.kicker">03 · Lançamentos</p>
+        <h2 data-i18n="lanc.title">Próxima parada: <em>órbita</em></h2>
+        <p data-i18n="lanc.lead">Os próximos lançamentos de foguetes, com contagem regressiva e link pra transmissão ao vivo quando houver. Dados da Launch Library 2, atualizada pela comunidade The Space Devs.</p>
       </header>
       <div class="abas" role="tablist">
         <button class="aba ativo" data-lanc="spacex" role="tab">SpaceX</button>
-        <button class="aba" data-lanc="todos" role="tab">Todas as agências</button>
+        <button class="aba" data-lanc="todos" role="tab" data-i18n="lanc.tab_all">Todas as agências</button>
       </div>
       <article class="lanc-destaque vidro" id="lanc-destaque"></article>
-      <ul class="lista-lanc" id="lanc-lista"><li class="vazio">Carregando…</li></ul>
+      <ul class="lista-lanc" id="lanc-lista"><li class="vazio" data-i18n="common.loading">Carregando…</li></ul>
 
       <div class="spacex-frota revelar">
-        <h3>A frota da SpaceX</h3>
+        <h3 data-i18n="lanc.fleet">A frota da SpaceX</h3>
         <p class="nota" id="spacex-ano"></p>
         <div class="frota">
           <article class="nave">
-            <p class="mono sobretitulo">Foguete</p>
+            <p class="mono sobretitulo" data-i18n="lanc.k_rocket">Foguete</p>
             <h4>Falcon 9</h4>
-            <p>O cavalo de batalha da SpaceX. O primeiro estágio pousa de volta na Terra e é reutilizado. Alguns já voaram mais de 25 vezes.</p>
-            <dl class="dados"><div><dt>Altura</dt><dd>70 m</dd></div><div><dt>Motores</dt><dd>9 Merlin</dd></div></dl>
+            <p data-i18n="lanc.f9">O cavalo de batalha da SpaceX. O primeiro estágio pousa de volta na Terra e é reutilizado. Alguns já voaram mais de 25 vezes.</p>
+            <dl class="dados"><div><dt data-i18n="lanc.height">Altura</dt><dd>70 m</dd></div><div><dt data-i18n="lanc.engines">Motores</dt><dd>9 Merlin</dd></div></dl>
           </article>
           <article class="nave">
-            <p class="mono sobretitulo">Foguete</p>
+            <p class="mono sobretitulo" data-i18n="lanc.k_rocket">Foguete</p>
             <h4>Falcon Heavy</h4>
-            <p>Três núcleos de Falcon 9 juntos. Os dois laterais costumam pousar lado a lado, ao mesmo tempo.</p>
-            <dl class="dados"><div><dt>Altura</dt><dd>70 m</dd></div><div><dt>Motores</dt><dd>27 Merlin</dd></div></dl>
+            <p data-i18n="lanc.fh">Três núcleos de Falcon 9 juntos. Os dois laterais costumam pousar lado a lado, ao mesmo tempo.</p>
+            <dl class="dados"><div><dt data-i18n="lanc.height">Altura</dt><dd>70 m</dd></div><div><dt data-i18n="lanc.engines">Motores</dt><dd>27 Merlin</dd></div></dl>
           </article>
           <article class="nave">
-            <p class="mono sobretitulo">Foguete + nave</p>
+            <p class="mono sobretitulo" data-i18n="lanc.k_ship">Foguete + nave</p>
             <h4>Starship</h4>
-            <p>O maior e mais potente foguete já construído, pensado para ser totalmente reutilizável e levar pessoas à Lua e a Marte.</p>
-            <dl class="dados"><div><dt>Altura</dt><dd>mais de 120 m</dd></div><div><dt>Motores</dt><dd>Raptor (33 no 1º estágio)</dd></div></dl>
+            <p data-i18n="lanc.ss">O maior e mais potente foguete já construído, pensado para ser totalmente reutilizável e levar pessoas à Lua e a Marte.</p>
+            <dl class="dados"><div><dt data-i18n="lanc.height">Altura</dt><dd data-i18n="lanc.ss_h">mais de 120 m</dd></div><div><dt data-i18n="lanc.engines">Motores</dt><dd data-i18n="lanc.ss_e">Raptor (33 no 1º estágio)</dd></div></dl>
           </article>
           <article class="nave">
-            <p class="mono sobretitulo">Cápsula</p>
+            <p class="mono sobretitulo" data-i18n="lanc.k_capsule">Cápsula</p>
             <h4>Dragon</h4>
-            <p>Leva astronautas e carga até a Estação Espacial Internacional e volta caindo no mar, de paraquedas.</p>
-            <dl class="dados"><div><dt>Tripulação</dt><dd>até 4 (operacional)</dd></div><div><dt>Destino</dt><dd>ISS e órbita</dd></div></dl>
+            <p data-i18n="lanc.dragon">Leva astronautas e carga até a Estação Espacial Internacional e volta caindo no mar, de paraquedas.</p>
+            <dl class="dados"><div><dt data-i18n="lanc.crew">Tripulação</dt><dd data-i18n="lanc.dr_c">até 4 (operacional)</dd></div><div><dt data-i18n="lanc.dest">Destino</dt><dd data-i18n="lanc.dr_d">ISS e órbita</dd></div></dl>
           </article>
         </div>
-        <h3 class="recentes-titulo">Lançamentos recentes da SpaceX</h3>
-        <ul class="lista-lanc" id="lanc-recentes"><li class="vazio">Carregando…</li></ul>
+        <h3 class="recentes-titulo" data-i18n="lanc.recent">Lançamentos recentes da SpaceX</h3>
+        <ul class="lista-lanc" id="lanc-recentes"><li class="vazio" data-i18n="common.loading">Carregando…</li></ul>
       </div>
     </section>
 
     <!-- ================= GALERIA NASA ================= -->
     <section id="galeria" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">04 · Galeria da NASA</p>
-        <h2>Mais de 140 mil imagens <em>do acervo da NASA</em></h2>
-        <p>Escolha um tema ou busque o que quiser (a busca funciona melhor em inglês). Clique numa imagem pra ver em tamanho grande, com a descrição original.</p>
+        <p class="sobretitulo mono" data-i18n="gal.kicker">04 · Galeria da NASA</p>
+        <h2 data-i18n="gal.title">Mais de 140 mil imagens <em>do acervo da NASA</em></h2>
+        <p data-i18n="gal.lead">Escolha um tema ou busque o que quiser (a busca funciona melhor em inglês). Clique numa imagem pra ver em tamanho grande, com a descrição original.</p>
       </header>
       <form class="gal-busca" id="gal-form" role="search">
-        <input id="gal-q" type="search" placeholder="Buscar: moon, comet, black hole, Apollo 11…" aria-label="Buscar imagens da NASA">
-        <button class="btn" type="submit">Buscar</button>
+        <input id="gal-q" type="search" placeholder="Buscar: moon, comet, black hole, Apollo 11…" aria-label="Buscar imagens da NASA" data-i18n-attr="placeholder:gal.placeholder,aria-label:gal.search_aria">
+        <button class="btn" type="submit" data-i18n="gal.search">Buscar</button>
       </form>
       <div class="chips-linha" id="gal-topics"></div>
       <p class="nota" id="gal-info"></p>
       <div class="galeria" id="gal-grid"></div>
-      <div class="centro"><button class="btn" id="gal-more" hidden>Carregar mais</button></div>
+      <div class="centro"><button class="btn" id="gal-more" hidden data-i18n="gal.more">Carregar mais</button></div>
     </section>
 
     <dialog class="lightbox" id="lightbox" aria-labelledby="lb-titulo">
-      <button class="fechar" id="lb-fechar" aria-label="Fechar">×</button>
-      <button class="lb-nav lb-prev" id="lb-prev" aria-label="Imagem anterior">←</button>
-      <button class="lb-nav lb-next" id="lb-next" aria-label="Próxima imagem">→</button>
+      <button class="fechar" id="lb-fechar" aria-label="Fechar" data-i18n-attr="aria-label:common.close">×</button>
+      <button class="lb-nav lb-prev" id="lb-prev" aria-label="Imagem anterior" data-i18n-attr="aria-label:gal.prev">←</button>
+      <button class="lb-nav lb-next" id="lb-next" aria-label="Próxima imagem" data-i18n-attr="aria-label:gal.next">→</button>
       <div class="lb-corpo">
         <figure class="lb-figura"><img id="lb-img" alt=""></figure>
         <div class="lb-texto">
           <h3 id="lb-titulo"></h3>
           <p class="mono nota" id="lb-meta"></p>
           <p id="lb-desc"></p>
-          <a class="btn" id="lb-link" target="_blank" rel="noopener">Ver no site da NASA ↗</a>
+          <a class="btn" id="lb-link" target="_blank" rel="noopener" data-i18n="gal.link">Ver no site da NASA ↗</a>
         </div>
       </div>
     </dialog>
@@ -232,44 +236,44 @@
     <!-- ================= ASTEROIDES ================= -->
     <section id="asteroides" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">05 · Asteroides próximos</p>
-        <h2>Quem passa perto da Terra <em>nos próximos 7 dias</em></h2>
-        <p>Dados do Near Earth Object Web Service, da NASA. "Potencialmente perigoso" é uma classificação técnica, ligada a tamanho e órbita: nenhum destes vai colidir.</p>
+        <p class="sobretitulo mono" data-i18n="neo.kicker">05 · Asteroides próximos</p>
+        <h2 data-i18n="neo.title">Quem passa perto da Terra <em>nos próximos 7 dias</em></h2>
+        <p data-i18n="neo.lead">Dados do Near Earth Object Web Service, da NASA. "Potencialmente perigoso" é uma classificação técnica, ligada a tamanho e órbita: nenhum destes vai colidir.</p>
       </header>
       <div class="numeros revelar">
-        <div><span class="num" id="neo-total">–</span><span class="mono">asteroides</span></div>
-        <div><span class="num" id="neo-perigo">–</span><span class="mono">classificados como perigosos</span></div>
-        <div><span class="num" id="neo-maior">–</span><span class="mono">o maior da semana</span></div>
-        <div><span class="num pequeno" id="neo-perto">–</span><span class="mono">o mais próximo</span></div>
+        <div><span class="num" id="neo-total">–</span><span class="mono" data-i18n="neo.count">asteroides</span></div>
+        <div><span class="num" id="neo-perigo">–</span><span class="mono" data-i18n="neo.hazard_count">classificados como perigosos</span></div>
+        <div><span class="num" id="neo-maior">–</span><span class="mono" data-i18n="neo.biggest">o maior da semana</span></div>
+        <div><span class="num pequeno" id="neo-perto">–</span><span class="mono" data-i18n="neo.closest">o mais próximo</span></div>
       </div>
       <figure class="neo-grafico vidro revelar">
-        <svg id="neo-chart" role="img" aria-label="Distância dos asteroides até a Terra, em escala logarítmica"></svg>
-        <figcaption class="nota">Escala logarítmica em distâncias lunares (1 LD = 384.400 km). Passe o mouse sobre um ponto para ver o nome.</figcaption>
+        <svg id="neo-chart" role="img" data-i18n-attr="aria-label:neo.chart_aria" aria-label="Distância dos asteroides até a Terra, em escala logarítmica"></svg>
+        <figcaption class="nota" data-i18n="neo.caption">Escala logarítmica em distâncias lunares (1 LD = 384.400 km). Passe o mouse sobre um ponto para ver o nome.</figcaption>
       </figure>
-      <ul class="lista-neo" id="neo-list"><li class="vazio">Carregando…</li></ul>
+      <ul class="lista-neo" id="neo-list"><li class="vazio" data-i18n="common.loading">Carregando…</li></ul>
     </section>
 
     <!-- ================= ESTRELAS ================= -->
     <section id="estrelas" class="secao">
       <header class="secao-cab revelar">
-        <p class="sobretitulo mono">06 · Estrelas</p>
-        <h2>O Sol é <em>só uma estrela média</em></h2>
-        <p>Escolha uma estrela e veja o tamanho dela ao lado do Sol, na mesma escala.</p>
+        <p class="sobretitulo mono" data-i18n="stars.kicker">06 · Estrelas</p>
+        <h2 data-i18n="stars.title">O Sol é <em>só uma estrela média</em></h2>
+        <p data-i18n="stars.lead">Escolha uma estrela e veja o tamanho dela ao lado do Sol, na mesma escala.</p>
       </header>
       <div class="estrelas-picker" id="stars-picker"></div>
       <div class="estrelas-grade">
-        <canvas id="stars-canvas" aria-label="Comparação de tamanho entre o Sol e a estrela escolhida"></canvas>
+        <canvas id="stars-canvas" data-i18n-attr="aria-label:stars.canvas_aria" aria-label="Comparação de tamanho entre o Sol e a estrela escolhida"></canvas>
         <div class="vidro cartao estrela-info">
           <p class="sobretitulo mono" id="star-tipo"></p>
           <h3 id="star-nome"></h3>
           <p id="star-texto"></p>
           <dl class="dados">
-            <div><dt>Raio</dt><dd class="mono" id="star-raio"></dd></div>
-            <div><dt>Temperatura</dt><dd class="mono" id="star-temp"></dd></div>
-            <div><dt>Distância</dt><dd class="mono" id="star-dist"></dd></div>
-            <div><dt>Volume</dt><dd class="mono" id="star-cabe"></dd></div>
+            <div><dt data-i18n="stars.radius">Raio</dt><dd class="mono" id="star-raio"></dd></div>
+            <div><dt data-i18n="stars.temp">Temperatura</dt><dd class="mono" id="star-temp"></dd></div>
+            <div><dt data-i18n="stars.dist">Distância</dt><dd class="mono" id="star-dist"></dd></div>
+            <div><dt data-i18n="stars.volume">Volume</dt><dd class="mono" id="star-cabe"></dd></div>
           </dl>
-          <p class="nota">Valores aproximados: o tamanho das supergigantes é difícil de medir e muda conforme novos estudos.</p>
+          <p class="nota" data-i18n="stars.note">Valores aproximados: o tamanho das supergigantes é difícil de medir e muda conforme novos estudos.</p>
         </div>
       </div>
     </section>
@@ -277,14 +281,14 @@
 
   <footer class="rodape">
     <p class="marca-rodape">Orbitay</p>
-    <p>Dados: <a href="https://api.nasa.gov" target="_blank" rel="noopener">NASA Open APIs</a> (NeoWs) ·
+    <p><span data-i18n="foot.data">Dados:</span> <a href="https://api.nasa.gov" target="_blank" rel="noopener">NASA Open APIs</a> (NeoWs) ·
       <a href="https://images.nasa.gov" target="_blank" rel="noopener">NASA Image and Video Library</a> ·
       <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2 (The Space Devs)</a> ·
-      <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener">JPL, posições aproximadas dos planetas</a> ·
+      <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener" data-i18n="foot.jpl">JPL, posições aproximadas dos planetas</a> ·
       <a href="https://wheretheiss.at" target="_blank" rel="noopener">Where the ISS at?</a> ·
-      <a href="https://github.com/corquaid/international-space-station-APIs" target="_blank" rel="noopener">tripulação por corquaid</a> ·
-      textura da Terra via <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></p>
-    <p class="nota">Feito por Victoria Lua.</p>
+      <a href="https://github.com/corquaid/international-space-station-APIs" target="_blank" rel="noopener" data-i18n="foot.crew">tripulação por corquaid</a> ·
+      <span data-i18n="foot.earthtex">textura da Terra via</span> <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></p>
+    <p class="nota" data-i18n="foot.made">Feito por Victoria Lua.</p>
   </footer>
 
   <script type="module" src="js/main.js"></script>

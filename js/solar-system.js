@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PLANETS, SUN, heliocentric, orbitPoints } from './data/planets.js';
+import { L } from './i18n.js';
 import { planetCanvas, ringCanvas, glowCanvas, sunCanvas } from './textures.js';
 
 // Escalas "artísticas": distâncias e tamanhos reais não caberiam na tela.
@@ -135,7 +136,7 @@ export function initSolarSystem({ container, labelsEl, onSelect, onDate }) {
   bodies.forEach((b) => {
     const el = document.createElement('button');
     el.className = 'label3d';
-    el.textContent = b.data.nome;
+    el.textContent = L(b.data.nome);
     el.addEventListener('click', () => select(b.data.id));
     labelsEl.appendChild(el);
     b.label = el;

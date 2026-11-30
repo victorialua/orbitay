@@ -1,12 +1,13 @@
 import { NASA_API_KEY } from './config.js';
 import { $, fmt, esc, safeUrl, cachedJSON } from './util.js';
+import { t, locale } from './i18n.js';
 
 const iso = (d) => d.toISOString().slice(0, 10);
 const LD_KM = 384400; // distância Terra–Lua
 
 function apiError(e) {
-  if (e.status === 429) return 'Limite de consultas da chave de demonstração da NASA atingido. Tente mais tarde (ou coloque sua própria chave em js/config.js).';
-  return 'Não foi possível falar com a API da NASA agora.';
+  if (e.status === 429) return t('neo.ratelimit');
+  return t('neo.error');
 }
 
 // ---------------- Asteroides (NeoWs) ----------------
@@ -38,7 +39,7 @@ export function initNEO() {
       $('neo-perigo').textContent = all.filter((a) => a.perigo).length;
       const maior = all.reduce((m, a) => (a.diam > m.diam ? a : m), all[0]);
       $('neo-maior').textContent = maior ? `${fmt(maior.diam)} m` : '–';
-      $('neo-perto').textContent = all[0] ? `${fmt(all[0].ld, 1)}× a distância da Lua` : '–';
+      $('neo-perto').textContent = all[0] ? t('neo.closest_val', { n: fmt(all[0].ld, 1) }) : '–';
 
       drawChart(chart, all);
 
@@ -49,13 +50,13 @@ export function initNEO() {
         li.innerHTML = `
           <div class="neo-topo">
             <a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.nome)}</a>
-            ${a.perigo ? '<span class="tag">potencialmente perigoso</span>' : ''}
+            ${a.perigo ? `<span class="tag">${t('neo.hazard')}</span>` : ''}
           </div>
           <dl>
-            <div><dt>Passa em</dt><dd>${a.quando.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}, ${a.quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</dd></div>
-            <div><dt>Distância</dt><dd>${fmt(a.km / 1e6, 2)} mi km <small>(${fmt(a.ld, 1)} LD)</small></dd></div>
-            <div><dt>Tamanho</dt><dd>${fmt(a.dmin)}–${fmt(a.dmax)} m</dd></div>
-            <div><dt>Velocidade</dt><dd>${fmt(a.vel)} km/h</dd></div>
+            <div><dt>${t('neo.passes')}</dt><dd>${a.quando.toLocaleDateString(locale, { day: '2-digit', month: 'short' })}, ${a.quando.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</dd></div>
+            <div><dt>${t('neo.distance')}</dt><dd>${fmt(a.km / 1e6, 2)} ${t('neo.mkm')} <small>(${fmt(a.ld, 1)} LD)</small></dd></div>
+            <div><dt>${t('neo.size')}</dt><dd>${fmt(a.dmin)}–${fmt(a.dmax)} m</dd></div>
+            <div><dt>${t('neo.speed')}</dt><dd>${fmt(a.vel)} km/h</dd></div>
           </dl>
           <p class="comparacao">${compareSize(a.diam)}</p>`;
         list.appendChild(li);
@@ -67,12 +68,12 @@ export function initNEO() {
 }
 
 function compareSize(m) {
-  if (m < 10) return 'Do tamanho de um ônibus.';
-  if (m < 40) return 'Do tamanho de um prédio de 10 andares.';
-  if (m < 120) return 'Do tamanho de um campo de futebol.';
-  if (m < 330) return 'Maior que a Torre Eiffel deitada.';
-  if (m < 900) return 'Do tamanho de um bairro pequeno.';
-  return 'Com mais de 1 km: grande o suficiente para efeitos globais, se colidisse.';
+  if (m < 10) return t('neo.c1');
+  if (m < 40) return t('neo.c2');
+  if (m < 120) return t('neo.c3');
+  if (m < 330) return t('neo.c4');
+  if (m < 900) return t('neo.c5');
+  return t('neo.c6');
 }
 
 // Escala logarítmica: Terra à esquerda, Lua em 1 LD.
@@ -82,11 +83,11 @@ function drawChart(svg, items) {
   const x = (ld) => L + ((Math.log10(Math.max(0.1, Math.min(200, ld))) - min) / (max - min)) * (Rr - L);
   const ticks = [0.1, 1, 10, 100];
   let s = `<line x1="${L}" x2="${Rr}" y1="${H / 2}" y2="${H / 2}" class="eixo"/>`;
-  ticks.forEach((t) => {
-    s += `<line x1="${x(t)}" x2="${x(t)}" y1="${H / 2 - 6}" y2="${H / 2 + 6}" class="eixo"/>`;
-    s += `<text x="${x(t)}" y="${H - 12}" class="tick">${t === 1 ? '1 LD (Lua)' : `${String(t).replace('.', ',')} LD`}</text>`;
+  ticks.forEach((tk) => {
+    s += `<line x1="${x(tk)}" x2="${x(tk)}" y1="${H / 2 - 6}" y2="${H / 2 + 6}" class="eixo"/>`;
+    s += `<text x="${x(tk)}" y="${H - 12}" class="tick">${tk === 1 ? t('neo.moon_tick') : `${fmt(tk, tk < 1 ? 1 : 0)} LD`}</text>`;
   });
-  s += `<circle cx="${L - 34}" cy="${H / 2}" r="22" class="terra"/><text x="${L - 34}" y="${H / 2 + 44}" class="tick">Terra</text>`;
+  s += `<circle cx="${L - 34}" cy="${H / 2}" r="22" class="terra"/><text x="${L - 34}" y="${H / 2 + 44}" class="tick">${t('neo.earth')}</text>`;
   s += `<circle cx="${x(1)}" cy="${H / 2}" r="7" class="lua"/>`;
   items.forEach((a, i) => {
     const r = Math.max(2.5, Math.min(14, Math.sqrt(a.diam) / 2.2));

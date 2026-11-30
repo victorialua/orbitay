@@ -1,7 +1,8 @@
 import { STARS, starColor } from './data/stars.js';
+import { t, L, locale } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const fmt = (n, d = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n, d = 0) => n.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // Comparação de tamanho: o Sol à esquerda e a estrela escolhida à direita,
 // sempre na mesma escala. Nas supergigantes, o Sol vira um pontinho.
@@ -15,7 +16,7 @@ export function initStars() {
   STARS.forEach((s) => {
     const b = document.createElement('button');
     b.className = 'estrela-btn';
-    b.innerHTML = `<i style="background:${starColor(s.temp)}"></i>${s.nome}`;
+    b.innerHTML = `<i style="background:${starColor(s.temp)}"></i>${L(s.nome)}`;
     b.addEventListener('click', () => pick(s));
     s.btn = b;
     picker.appendChild(b);
@@ -24,14 +25,14 @@ export function initStars() {
   function pick(s) {
     current = s;
     STARS.forEach((x) => x.btn.classList.toggle('ativo', x === s));
-    $('star-nome').textContent = s.nome;
-    $('star-tipo').textContent = s.tipo;
-    $('star-texto').textContent = s.texto;
-    $('star-raio').textContent = s.raio < 1 ? `${fmt(s.raio, 2)}× o Sol` : `${fmt(s.raio, s.raio < 10 ? 2 : 0)}× o Sol`;
+    $('star-nome').textContent = L(s.nome);
+    $('star-tipo').textContent = L(s.tipo);
+    $('star-texto').textContent = L(s.texto);
+    $('star-raio').textContent = t('stars.x_sun', { n: fmt(s.raio, s.raio < 10 ? 2 : 0) });
     $('star-temp').textContent = `${fmt(s.temp)} K`;
-    $('star-dist').textContent = s.dist;
+    $('star-dist').textContent = L(s.dist);
     const vol = s.raio ** 3;
-    $('star-cabe').textContent = vol >= 2 ? `${vol >= 1e6 ? fmt(vol / 1e6, 0) + ' milhões de' : fmt(vol)} Sóis` : vol < 0.5 ? `${fmt(1 / vol)} dessas cabem no Sol` : 'mais ou menos 1 Sol';
+    $('star-cabe').textContent = vol >= 1e6 ? t('stars.msuns', { n: fmt(vol / 1e6) }) : vol >= 2 ? t('stars.suns', { n: fmt(vol) }) : vol < 0.5 ? t('stars.fit', { n: fmt(1 / vol) }) : t('stars.one');
     anim.target = Math.max(1, s.raio);
   }
 
@@ -91,7 +92,7 @@ export function initStars() {
     ctx.font = `${12 * dpr}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
     if (current.id !== 'sol') {
-      ctx.fillText('Sol', sunX, cy + Math.max(sunR, 2) + 22 * dpr);
+      ctx.fillText(t('stars.sun'), sunX, cy + Math.max(sunR, 2) + 22 * dpr);
       if (sunR < 3) {
         ctx.strokeStyle = 'rgba(220,228,255,0.35)';
         ctx.beginPath(); ctx.arc(sunX, cy, 10 * dpr, 0, Math.PI * 2); ctx.stroke();

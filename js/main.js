@@ -1,3 +1,4 @@
+import { applyI18n, initLangSwitch, t, L, locale } from './i18n.js';
 import { initStarfield } from './starfield.js';
 import { initStars } from './stars.js';
 import { initNEO } from './nasa.js';
@@ -6,6 +7,9 @@ import { initLaunches } from './launches.js';
 import { initISSData } from './iss-data.js';
 
 const $ = (id) => document.getElementById(id);
+
+applyI18n();
+initLangSwitch($('lang-switch'));
 
 // Partes sem 3D carregam primeiro: funcionam mesmo se o Three.js falhar.
 initStarfield($('hero-sky'));
@@ -40,34 +44,38 @@ function webglOK() {
 
 async function load3D() {
   if (!webglOK()) {
-    document.querySelectorAll('.cena').forEach((c) => (c.innerHTML = '<p class="sem-3d">Seu navegador não suporta gráficos 3D (WebGL).</p>'));
+    document.querySelectorAll('.cena').forEach((c) => (c.innerHTML = `<p class="sem-3d">${t('common.no3d')}</p>`));
     return;
   }
   try {
-    const [{ initSolarSystem }, { initISSGlobe }] = await Promise.all([import('./solar-system.js'), import('./iss-globe.js')]);
-    initSolar(initSolarSystem);
+    const [{ initSolarSystem }, { initISSGlobe }, { SUN, PLANETS }] = await Promise.all([import('./solar-system.js'), import('./iss-globe.js'), import('./data/planets.js')]);
+    initSolar(initSolarSystem, [SUN, ...PLANETS]);
     issData.attachGlobe(initISSGlobe($('iss-scene')));
   } catch (e) {
     console.error(e);
-    document.querySelectorAll('.cena').forEach((c) => (c.innerHTML = '<p class="sem-3d">Não foi possível carregar o 3D. Verifique sua conexão e recarregue.</p>'));
+    document.querySelectorAll('.cena').forEach((c) => (c.innerHTML = `<p class="sem-3d">${t('common.fail3d')}</p>`));
   }
 }
 
-function initSolar(initSolarSystem) {
+function initSolar(initSolarSystem, bodies) {
+  document.querySelectorAll('.planeta-chip').forEach((c) => {
+    const b = bodies.find((x) => x.id === c.dataset.id);
+    if (b) c.textContent = L(b.nome);
+  });
   const panel = $('planet-panel');
   const dateEl = $('sim-date');
   const sys = initSolarSystem({
     container: $('solar-scene'),
     labelsEl: $('solar-labels'),
-    onDate: (d) => (dateEl.textContent = d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })),
+    onDate: (d) => (dateEl.textContent = d.toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' })),
     onSelect: (p) => {
       document.querySelectorAll('.planeta-chip').forEach((c) => c.classList.toggle('ativo', p && c.dataset.id === p.id));
       if (!p) { panel.classList.remove('aberto'); return; }
-      $('pp-tipo').textContent = p.tipo;
-      $('pp-nome').textContent = p.nome;
-      $('pp-desc').textContent = p.descricao;
-      $('pp-dados').innerHTML = p.dados.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-      $('pp-curio').textContent = p.curiosidade;
+      $('pp-tipo').textContent = L(p.tipo);
+      $('pp-nome').textContent = L(p.nome);
+      $('pp-desc').textContent = L(p.descricao);
+      $('pp-dados').innerHTML = p.dados.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${L(v)}</dd></div>`).join('');
+      $('pp-curio').textContent = L(p.curiosidade);
       panel.style.setProperty('--cor', p.cor);
       panel.classList.add('aberto');
     },

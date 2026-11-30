@@ -1,22 +1,25 @@
 // Galeria com a NASA Image and Video Library (images.nasa.gov).
 // Não precisa de chave e é a mesma base que alimenta o site oficial de imagens da NASA.
 import { $, esc, stripHtml, cachedJSON } from './util.js';
+import { t, locale } from './i18n.js';
 
 const API = 'https://images-api.nasa.gov/search';
 const PAGE = 24;
 
 export const TOPICS = [
-  { id: 'nebulosas', nome: 'Nebulosas', q: 'nebula' },
-  { id: 'galaxias', nome: 'Galáxias', q: 'spiral galaxy' },
+  { id: 'nebulosas', nome: 'gal.t_nebulas', q: 'nebula' },
+  { id: 'galaxias', nome: 'gal.t_galaxies', q: 'spiral galaxy' },
   { id: 'webb', nome: 'James Webb', q: 'webb telescope image' },
   { id: 'hubble', nome: 'Hubble', q: 'hubble space telescope image' },
-  { id: 'marte', nome: 'Marte', q: 'mars surface rover' },
-  { id: 'jupiter', nome: 'Júpiter', q: 'jupiter juno' },
-  { id: 'saturno', nome: 'Saturno', q: 'saturn cassini' },
-  { id: 'terra', nome: 'Terra vista do espaço', q: 'earth from space' },
+  { id: 'lua', nome: 'gal.t_moon', q: 'moon apollo' },
+  { id: 'sol', nome: 'gal.t_sun', q: 'solar dynamics observatory sun' },
+  { id: 'marte', nome: 'gal.t_mars', q: 'mars surface rover' },
+  { id: 'jupiter', nome: 'gal.t_jupiter', q: 'jupiter juno' },
+  { id: 'saturno', nome: 'gal.t_saturn', q: 'saturn cassini' },
+  { id: 'terra', nome: 'gal.t_earth', q: 'earth from space' },
   { id: 'artemis', nome: 'Artemis', q: 'artemis' },
-  { id: 'astronautas', nome: 'Caminhada espacial', q: 'spacewalk' },
-  { id: 'aurora', nome: 'Auroras', q: 'aurora from space station' },
+  { id: 'astronautas', nome: 'gal.t_spacewalk', q: 'spacewalk' },
+  { id: 'aurora', nome: 'gal.t_aurora', q: 'aurora from space station' },
 ];
 
 export function initGallery() {
@@ -32,15 +35,15 @@ export function initGallery() {
   let items = [];
   let loading = false;
 
-  TOPICS.forEach((t, i) => {
+  TOPICS.forEach((tp, i) => {
     const b = document.createElement('button');
     b.className = 'chip' + (i === 0 ? ' ativo' : '');
-    b.textContent = t.nome;
-    b.dataset.q = t.q;
+    b.textContent = t(tp.nome);
+    b.dataset.q = tp.q;
     b.addEventListener('click', () => {
       chips.querySelectorAll('.chip').forEach((c) => c.classList.toggle('ativo', c === b));
       input.value = '';
-      search(t.q);
+      search(tp.q);
     });
     chips.appendChild(b);
   });
@@ -65,7 +68,7 @@ export function initGallery() {
     if (loading) return;
     loading = true;
     more.disabled = true;
-    more.textContent = 'Carregando…';
+    more.textContent = t('common.loading');
     if (p === 1) grid.innerHTML = skeleton(8);
     try {
       const url = `${API}?q=${encodeURIComponent(query)}&media_type=image&page_size=${PAGE}&page=${p}`;
@@ -78,7 +81,7 @@ export function initGallery() {
           if (!thumb?.href || !data.nasa_id) return null;
           return {
             id: data.nasa_id,
-            titulo: data.title || 'Sem título',
+            titulo: data.title || t('gal.untitled'),
             desc: stripHtml(data.description || data.description_508 || ''),
             data: data.date_created ? new Date(data.date_created) : null,
             centro: data.center,
@@ -94,16 +97,16 @@ export function initGallery() {
       items.push(...novos);
       novos.forEach((it, i) => grid.appendChild(card(it, start + i)));
       info.textContent = total
-        ? `${total.toLocaleString('pt-BR')} imagens encontradas para "${query}"`
-        : `Nenhuma imagem para "${query}". Tente buscar em inglês (ex.: "moon", "comet").`;
+        ? t('gal.found', { n: total.toLocaleString(locale), q: query })
+        : t('gal.none', { q: query });
       const temMais = items.length < total && novos.length === PAGE && page < 100;
       more.hidden = !temMais;
     } catch {
-      if (p === 1) grid.innerHTML = '<p class="vazio">Não foi possível falar com a biblioteca de imagens da NASA agora. Tente de novo em instantes.</p>';
+      if (p === 1) grid.innerHTML = `<p class="vazio">${t('gal.error')}</p>`;
     } finally {
       loading = false;
       more.disabled = false;
-      more.textContent = 'Carregar mais';
+      more.textContent = t('gal.more');
     }
   }
 
@@ -138,7 +141,7 @@ export function initGallery() {
     img.alt = it.titulo;
     $('lb-titulo').textContent = it.titulo;
     $('lb-meta').textContent = [
-      it.data ? it.data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+      it.data ? it.data.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '',
       it.centro ? `NASA ${it.centro}` : '',
       it.credito,
     ].filter(Boolean).join(' · ');

@@ -1,13 +1,14 @@
 // Dados ao vivo da ISS. Não depende do Three.js: os números aparecem
 // mesmo se o globo 3D não carregar. O globo se conecta via attachGlobe().
 import { ISS_ID } from './config.js';
+import { t, locale } from './i18n.js';
 
 const API = `https://api.wheretheiss.at/v1/satellites/${ISS_ID}`;
 const CREW_URL = 'https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json';
 const EARTH_KM = 6371;
 
 const $ = (id) => document.getElementById(id);
-const fmt = (n, d = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n, d = 0) => n.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function haversine(a, b) {
@@ -30,21 +31,21 @@ export function initISSData() {
       state = await r.json();
       globe?.setISS(state);
       renderStats();
-      $('iss-status').textContent = 'ao vivo';
+      $('iss-status').textContent = t('iss.live');
       $('iss-status').classList.remove('erro');
     } catch {
-      $('iss-status').textContent = 'sem conexão com a API, tentando de novo…';
+      $('iss-status').textContent = t('iss.error');
       $('iss-status').classList.add('erro');
     }
   }
 
   function renderStats() {
     const d = state;
-    $('iss-lat').textContent = `${fmt(Math.abs(d.latitude), 2)}° ${d.latitude >= 0 ? 'N' : 'S'}`;
-    $('iss-lon').textContent = `${fmt(Math.abs(d.longitude), 2)}° ${d.longitude >= 0 ? 'L' : 'O'}`;
+    $('iss-lat').textContent = `${fmt(Math.abs(d.latitude), 2)}° ${t(d.latitude >= 0 ? 'iss.N' : 'iss.S')}`;
+    $('iss-lon').textContent = `${fmt(Math.abs(d.longitude), 2)}° ${t(d.longitude >= 0 ? 'iss.E' : 'iss.W')}`;
     $('iss-alt').textContent = `${fmt(d.altitude, 1)} km`;
     $('iss-vel').textContent = `${fmt(d.velocity)} km/h`;
-    $('iss-luz').textContent = d.visibility === 'daylight' ? 'No sol ☀' : 'Na sombra da Terra ☾';
+    $('iss-luz').textContent = t(d.visibility === 'daylight' ? 'iss.sunlit' : 'iss.shadow');
     renderUser();
   }
 
@@ -53,9 +54,9 @@ export function initISSData() {
     try {
       const r = await fetch(`https://api.wheretheiss.at/v1/coordinates/${state.latitude},${state.longitude}`);
       const d = await r.json();
-      let txt = 'Oceano';
+      let txt = t('iss.ocean');
       if (d.country_code && d.country_code !== '??') {
-        try { txt = new Intl.DisplayNames(['pt-BR'], { type: 'region' }).of(d.country_code.toUpperCase()); } catch { txt = d.country_code; }
+        try { txt = new Intl.DisplayNames([locale], { type: 'region' }).of(d.country_code.toUpperCase()); } catch { txt = d.country_code; }
       }
       $('iss-sobre').textContent = txt;
     } catch { /* silencioso */ }
@@ -90,15 +91,15 @@ export function initISSData() {
           <div>
             <strong>${esc(p.name)}</strong>
             <span>${flag}${esc(p.agency || p.country || '')}</span>
-            <small>${esc(p.position || '')}${p.spacecraft ? ' · ' + esc(p.spacecraft) : ''}${p.iss === false ? ' · fora da ISS' : ''}</small>
+            <small>${esc(p.position || '')}${p.spacecraft ? ' · ' + esc(p.spacecraft) : ''}${p.iss === false ? ' · ' + t('iss.offiss') : ''}</small>
           </div>`;
         li.querySelector('img.foto')?.addEventListener('error', (e) =>
           e.target.replaceWith(Object.assign(document.createElement('span'), { className: 'foto vazia', textContent: '✦' })));
         box.appendChild(li);
       });
-      if (!people.length) box.innerHTML = '<li class="vazio">Lista indisponível agora.</li>';
+      if (!people.length) box.innerHTML = `<li class="vazio">${t('iss.crew_none')}</li>`;
     } catch {
-      box.innerHTML = '<li class="vazio">Não foi possível carregar a tripulação agora.</li>';
+      box.innerHTML = `<li class="vazio">${t('iss.crew_error')}</li>`;
     }
   }
 
@@ -108,22 +109,22 @@ export function initISSData() {
     const ang = ground / EARTH_KM;
     const rI = EARTH_KM + state.altitude;
     const slant = Math.sqrt(EARTH_KM ** 2 + rI ** 2 - 2 * EARTH_KM * rI * Math.cos(ang));
-    $('iss-dist').textContent = `${fmt(slant)} km de você`;
+    $('iss-dist').textContent = t('iss.km_from_you', { km: fmt(slant) });
     $('iss-dist-sub').textContent = ang < Math.acos(EARTH_KM / rI)
-      ? 'Ela está acima do seu horizonte agora! Se estiver escuro aí e ela estiver no sol, olhe pro céu.'
-      : `O ponto no chão logo abaixo dela fica a ${fmt(ground)} km de você.`;
+      ? t('iss.above')
+      : t('iss.ground', { km: fmt(ground) });
   }
 
   $('iss-locate').addEventListener('click', () => {
-    if (!navigator.geolocation) { $('iss-dist').textContent = 'Seu navegador não oferece localização'; return; }
-    $('iss-dist').textContent = 'localizando…';
+    if (!navigator.geolocation) { $('iss-dist').textContent = t('iss.nogeo'); return; }
+    $('iss-dist').textContent = t('iss.locating');
     navigator.geolocation.getCurrentPosition(
       (p) => {
         user = { lat: p.coords.latitude, lon: p.coords.longitude };
         globe?.setUser(user);
         renderUser();
       },
-      () => { $('iss-dist').textContent = 'Permissão de localização negada'; },
+      () => { $('iss-dist').textContent = t('iss.denied'); },
       { maximumAge: 600000, timeout: 15000 }
     );
   });

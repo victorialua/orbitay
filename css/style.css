@@ -59,6 +59,11 @@ em { font-style: italic; color: var(--quente); }
 .nav a.ativo { color: var(--texto); }
 .nav a.ativo::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--frio); }
 .utc { color: var(--texto-3); font-size: 0.78rem; min-width: 8.5em; text-align: right; }
+.nav a.nav-destaque { color: var(--quente); }
+.idiomas { display: flex; gap: 0.1rem; padding: 0.15rem; border: 1px solid var(--linha); border-radius: 999px; }
+.idiomas button { background: none; border: 0; border-radius: 999px; padding: 0.2rem 0.5rem; font: 300 0.7rem var(--mono); color: var(--texto-3); letter-spacing: 0.05em; }
+.idiomas button:hover { color: var(--texto); }
+.idiomas button.ativo { background: rgba(255, 255, 255, 0.1); color: var(--texto); }
 
 /* ---------- botões ---------- */
 .btn {
@@ -325,7 +330,8 @@ h3 { font: 400 1.8rem/1.15 var(--serif); margin-bottom: 0.6rem; }
 /* ---------- responsivo ---------- */
 @media (max-width: 980px) {
   .nav { display: none; }
-  .utc { margin-left: auto; }
+  .idiomas { margin-left: auto; }
+  .utc { display: none; }
   .iss-grade, .estrelas-grade, .lanc-destaque, .lb-corpo { grid-template-columns: 1fr; }
   .frota { grid-template-columns: 1fr 1fr; }
   .destaque-img { min-height: 220px; }

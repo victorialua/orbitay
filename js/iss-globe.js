@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { planetCanvas, glowCanvas } from './textures.js';
+import { t } from './i18n.js';
 
 const EARTH_TEX = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r169/examples/textures/planets/earth_atmos_2048.jpg';
 const R = 5;                // raio da Terra na cena
@@ -121,7 +122,7 @@ export function initISSGlobe(container) {
   const setFollow = (v) => {
     follow = v;
     followBtn.classList.toggle('ativo', v);
-    followBtn.textContent = v ? 'Seguindo a ISS' : 'Seguir a ISS';
+    followBtn.textContent = v ? t('iss.following') : t('iss.follow');
   };
   followBtn.addEventListener('click', () => setFollow(!follow));
   controls.addEventListener('start', () => follow && setFollow(false));

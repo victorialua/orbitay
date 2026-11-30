@@ -1,7 +1,9 @@
+import { locale } from './i18n.js';
+
 export const $ = (id) => document.getElementById(id);
 
 export const fmt = (n, d = 0) =>
-  Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  Number(n).toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // Escapa texto vindo de APIs antes de colocar em innerHTML.
 export const esc = (s) =>
